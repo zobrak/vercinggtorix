@@ -26,6 +26,26 @@ Les deux signatures détachées de cette attestation portent sur le même fichie
 
 Les exports publics contiennent aussi des sous-clés de chiffrement, marquées `[E]`. Elles ne servent pas à vérifier les signatures.
 
+## Identités Nostr
+
+J’atteste que les clés publiques Nostr suivantes identifient le mainteneur et le projet.
+
+### ZobraK · mainteneur
+
+`npub1veex2xjl2f5k9zrk0eh3l7arn6m69w6ede2hdavgnsfap90ts4mscrwca6`
+
+[Preuve GitHub de ZobraK](https://gist.github.com/zobrak/c42961cb9a26e960abb8aff11825763c)
+
+### VercinGGtoriX · compte officiel du projet
+
+`npub1kh665wz34t6zz4gep8s8nsz49zww3q5fvkrlqfhe9ukzw2ah38assf8dy0`
+
+[Preuve GitHub de VercinGGtoriX](https://gist.github.com/zobrak/77d5d6d9aae8c9505b29b7073d73a8fb)
+
+Pour vérifier le lien selon la [NIP-39](https://github.com/nostr-protocol/nips/blob/master/39.md), vérifier que le profil signé par chaque clé Nostr contient une balise `i` associant `github:zobrak` à l’identifiant du Gist correspondant. Vérifier ensuite que le compte GitHub `zobrak` a publié ce Gist et que celui-ci contient la même clé publique Nostr.
+
+Les signatures OpenPGP couvrent les deux clés publiques Nostr inscrites ici. Le contenu des profils et des Gists peut évoluer indépendamment de cette attestation.
+
 ## Vérifier la chaîne de confiance
 
 Exécuter les commandes depuis la racine du dépôt avec GnuPG 2.4 disposant de l’option [`--assert-signer`](https://manpages.debian.org/trixie/gpg/gpg.1.en.html).
