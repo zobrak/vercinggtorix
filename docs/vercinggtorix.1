@@ -1,0 +1,84 @@
+.TH VERCINGGTORIX 1 "2026-12-14" "VercinGGtoriX 0.33.8" "Commandes"
+.SH NOM
+vercinggtorix \- interface terminal du catalogue Nostr NIP-35 local
+.SH SYNOPSIS
+.B vercinggtorix
+[\fIOPTION\fR]...
+.SH DESCRIPTION
+Recherche dans le catalogue local de torrents Nostr (NIP-35), publication d'annonces, modération.
+L'interface ne s'exécute jamais en root : lancée par root, elle bascule vers le compte de l'interface.
+Les opérations root passent par des commandes fixes autorisées dans /etc/sudoers.d/vercinggtorix.
+Le service vercinggtorix.service doit être en marche.
+.SH OPTIONS
+.TP
+.BR \-f ", " \-\-config " " \fIFICHIER\fR
+Configuration du service (défaut : /etc/vercinggtorix/config.yaml).
+.TP
+.B \-\-version
+Affiche la version.
+.TP
+.B \-\-publish\-config
+Ouvre la configuration des identités et des relais de publication avant l'interface.
+.TP
+.BR \-\-config\-section " " \fISECTION\fR
+Ouvre une rubrique de configuration : identities, relays, directories, qbit, trackers, metadata, catalogue.
+.TP
+.BR \-\-add\-relay " " \fILISTE\fR " " \fIURL\fR
+Ajoute un relais à une liste de l'interface (prives, indexation, diffusion ou recherche).
+.TP
+.BR \-\-remove\-relay " " \fILISTE\fR " " \fIURL\fR
+Retire un relais d'une liste (prives, indexation, diffusion, recherche ou nip46).
+.TP
+.BR \-\-reset\-relays " " \fILISTE\fR
+Rétablit les valeurs par défaut d'une liste.
+.TP
+.B \-\-list\-relays
+Affiche les listes de relais (liste, adresse), séparées par une tabulation.
+.TP
+.BR \-\-sortie " " table|kv|json
+Rendu des événements de sortie : table (défaut), kv (CODE champ=valeur) ou json.
+.TP
+.B \-\-discovery\-report
+Affiche l'état de la découverte de relais (lecture seule).
+.TP
+.B \-\-check\-publication
+Teste localement le fournisseur, le chiffrement NIP-49 et la signature, sans publier.
+.TP
+.B \-\-check\-identity\-provider
+Teste génération et dérivation, sans publier.
+.TP
+.BR \-\-admin " " \fIOPÉRATION\fR
+Opération root fixe, lancée par l'interface via sudo ; paramètres JSON sur l'entrée standard. Opérations de la base de sécurité : réintégration (choix d'apprentissage obligatoire), unlearn (annulation d'une contribution d'apprentissage), derogation (laissez-passer d'une règle N3 pour un événement rejeté) ; liste complète : docs/REFERENCE.md.
+.TP
+.B \-\-resume\-purges
+Reprend les purges de modération interrompues (sanction enregistrée, purge non terminée), sous le verrou de modération, avec la purge existante ; idempotente. Lancée par le service au démarrage (ExecStartPre, compte de service). Sortie : OP.BILAN operation=reprise\-purges, etat OK ou ECHEC ; code 1 en cas d'échec, les lectures des cibles restant bloquées.
+.SH TOUCHES
+.TP
+.B F1
+Aide.
+.TP
+.B F10
+Barre de menus.
+.TP
+.B F2, F3, F4, F5
+Copier le magnet, copier le lien de la fiche média, trier, actualiser.
+.TP
+.B F6, F7, F8, F9
+Menu Publication, base de données, identités, bulletin du jour.
+.TP
+.B Ctrl+F, Ctrl+N, Ctrl+O, Ctrl+Q
+Rechercher, nouveau, ouvrir, quitter.
+.SH CODE DE RETOUR
+0 : terminé. 1 : échec.
+.SH FICHIERS
+.TP
+.I ~/.config/vercinggtorix/publication.json
+Préférences et identités chiffrées.
+.TP
+.I ~/.config/vercinggtorix/interface.json
+Préférences d'affichage.
+.TP
+.I /etc/vercinggtorix/config.yaml
+Configuration du service et clé de lecture de l'API.
+.SH VOIR AUSSI
+vercinggtorix.sh(8), docs/REFERENCE.md, docs/EVENTS.md

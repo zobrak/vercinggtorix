@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+# Clés entières uniquement. Aucun fichier exclu.
+[allowlist]
+description = "VercinGGtoriX — clés publiques Nostr vérifiées en 0.33.8"
+regexes = [
+  # Moniteur nostr.watch et son test
+  '\b9bbbb845e5b6c831c29789900769843ab43bb5047abe697870cb50b6fc9bf923\b',
+  # Événements signés du corpus de tests
+  '\b79ea17c7334e8e3cdb2ad6b74ebe954ccbea069055895a20ceb82e930c521fa7\b',
+  '\bea216b99807eb3f7a1e4825a752773b2ba510768e02483c1a22ac36906fd2ecb\b',
+  '\bf59752c30724424770945c28f314d5860cc5fdaa317acf8d0db2c8dd005e1ba3\b',
+]

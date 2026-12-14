@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# systemd unit of VercinGGtoriX (binary vcggtx: Lighthouse with vercinggtorix.patch), installed by vercinggtorix.sh.
+# Configuration: /etc/vercinggtorix/config.yaml - Data: /var/lib/vercinggtorix
+
+[Unit]
+Description=VercinGGtoriX - local index of Nostr NIP-35 torrent announcements
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=vercinggtorix
+Group=vercinggtorix
+# Purges of moderation left unfinished by an interruption: replayed first, under this account, with the lock and
+# the purge of the interface (idempotent). « - »: a failure, written to the journal, does not stop the service; the
+# reads of the targets stay blocked until a purge succeeds.
+ExecStartPre=-/usr/local/bin/vercinggtorix --resume-purges
+ExecStart=/usr/local/bin/vcggtx
+WorkingDirectory=/var/lib/vercinggtorix
+StateDirectory=vercinggtorix
+StateDirectoryMode=0750
+Restart=on-failure
+RestartSec=10
+
+# Sandboxing: the service only needs outbound network access and its
+# own state directory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+# Refused calls fail with EPERM instead of killing the process (the Go
+# runtime tries to raise its file-descriptor limit at startup).
+SystemCallErrorNumber=EPERM
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

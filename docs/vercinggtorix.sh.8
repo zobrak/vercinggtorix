@@ -1,0 +1,87 @@
+.TH VERCINGGTORIX.SH 8 "2026-12-14" "VercinGGtoriX 0.33.8" "Administration"
+.SH NOM
+vercinggtorix.sh \- compilation, installation et entretien de VercinGGtoriX
+.SH SYNOPSIS
+.B ./vercinggtorix.sh
+[\fB\-\-sortie\fR \fIMODE\fR] [\fB\-y\fR] [\fICOMMANDE\fR [\fISOUS-COMMANDE\fR]]
+.SH DESCRIPTION
+Sans argument : aide courte, commandes du premier niveau.
+.B \-\-help
+donne l'aide complète,
+.B COMMANDE \-\-help
+le détail d'une commande.
+.SH OPTIONS
+.TP
+.BR \-\-sortie " " table|kv|json
+Rendu des événements de sortie, avant la commande.
+.TP
+.BR \-y ", " \-\-yes
+Répond à chaque question par sa valeur par défaut ; les actions destructives restent refusées.
+.TP
+.BR \-h ", " \-\-help
+Aide complète.
+.TP
+.BR \-V ", " \-\-version
+Version.
+.SH COMMANDES
+.TP
+.B build
+Compile le service (utilisateur normal).
+.TP
+.B install
+Installe ou met à jour le service et l'interface (root).
+.TP
+.B uninstall
+Supprime les éléments installés, un par un, avec confirmation (root).
+.TP
+.B config [publish|packages]
+Menu de configuration (root pour les réglages système). publish : identités et relais de publication (utilisateur). packages : retrait proposé des anciens paquets Python du système.
+.TP
+.B relays [check [N]]
+Relais, listes, découverte (root). check : contrôle rapide de la découverte sur N relais (5 par défaut).
+.TP
+.B db backup|maintain|fences|audit|rejects [\-\-csv]|fresh
+Bases et filtre (root). backup : sauvegarde du catalogue et de la base de sécurité. maintain : intégrité, compactage proposé. fences : recalcul des seuils de mesure. audit : lecture seule. rejects : extraction des rejets automatiques N2 et N3 (passages enregistrés dans la base de sécurité). fresh : migration de test sur bases vierges (plan affiché, confirmation demandée) ; réglages, identités, alphabets, rétention et politique des rejets repris ; catalogue, quarantaine, sanctions, laissez-passer, seuils et apprentissage non repris ; anciennes bases conservées, plus lues.
+.TP
+.B security status|maintain|selftest
+Contrôle de sécurité. selftest vérifie les filtres sur un corpus d'attaques sans toucher à la base.
+.TP
+.B status
+État du service, de l'index et des relais (root).
+.TP
+.B health [schedule]
+Contrôle de santé en lecture seule (root). schedule : planification et rotation des journaux de relais.
+.TP
+.B completion
+Script de complétion bash.
+.TP
+.B schedule
+Sauvegarde et entretien automatiques (root).
+.SH CODE DE RETOUR
+.TP
+0
+Terminé.
+.TP
+1
+Échec du contrôle ou de l'opération.
+.TP
+2
+Commande ou argument invalide.
+.TP
+3
+Droit, installation ou service manquant.
+.TP
+4
+Refusé par une règle de sécurité.
+.SH FICHIERS
+.TP
+.I /etc/vercinggtorix/
+Configuration, clé d'administration, proxy Tor, moniteurs.
+.TP
+.I /var/lib/vercinggtorix/
+Catalogue, base de sécurité (security.sqlite3) et état de la découverte ; chemins réglables par database.path et database.security_path de config.yaml. Après db fresh, les nouvelles bases sont créées dans un dossier test\-AAAAMMJJ\-HHMMSS et la configuration pointe vers elles ; les anciennes restent en place.
+.TP
+.I /var/backups/vercinggtorix/
+Sauvegardes.
+.SH VOIR AUSSI
+vercinggtorix(1), docs/EVENTS.md, docs/REFERENCE.md

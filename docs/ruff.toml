@@ -1,0 +1,11 @@
+# Style of the Python code of the packages: PEP 8 with long lines allowed (French messages).
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP", "W"]
+ignore = ["B905", "UP017"]
+
+[lint.per-file-ignores]
+# The interface adds the install folder of the packages to sys.path before importing them.
+"vercinggtorix" = ["E402"]

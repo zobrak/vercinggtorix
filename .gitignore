@@ -1,0 +1,26 @@
+# Artefacts générés par le build
+vcggtx
+vcggtx.build
+LICENSES/generated/
+packages/
+releases/
+private_doc/
+*.tar.gz
+*.tar.gz.sha256
+*.tar.gz.asc
+
+
+# Caches et environnements Python
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+
+# Données locales et configuration sensible
+*.db
+*.sqlite
+config.yaml
+.env
+/.build-notices/
